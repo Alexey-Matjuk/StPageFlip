@@ -1,6 +1,6 @@
-import {UI} from "./UI";
-import {PageFlip} from "../PageFlip";
-import {FlipSetting} from "../Settings";
+import { UI } from "./UI";
+import { PageFlip } from "../PageFlip";
+import { FlipSetting } from "../Settings";
 
 /**
  * UI for canvas mode
@@ -25,9 +25,10 @@ export class CanvasUI extends UI {
         const cs = getComputedStyle(this.canvas);
         const width = parseInt(cs.getPropertyValue('width'), 10);
         const height = parseInt(cs.getPropertyValue('height'), 10);
+        const dpr = window.devicePixelRatio || 1;
 
-        this.canvas.width = width;
-        this.canvas.height = height;
+        this.canvas.width = Math.round(width * dpr);
+        this.canvas.height = Math.round(height * dpr);
     }
 
     /**

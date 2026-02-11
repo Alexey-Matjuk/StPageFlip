@@ -57,7 +57,7 @@ export class PageFlip extends EventObject {
      * Destructor. Remove a root HTML element and all event handlers
      */
     public destroy(): void {
-        this.ui.destroy();
+        if (this.ui) this.ui.destroy();
         this.block.remove();
     }
 

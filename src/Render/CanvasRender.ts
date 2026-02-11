@@ -29,6 +29,18 @@ export class CanvasRender extends Render {
     protected drawFrame(): void {
         this.clear();
 
+        const dpr = window.devicePixelRatio || 1;
+        this.ctx.save();
+        this.ctx.scale(dpr, dpr);
+
+        const rect = this.getRect();
+
+        if (this.orientation === Orientation.PORTRAIT) {
+            this.ctx.beginPath();
+            this.ctx.rect(rect.left + rect.pageWidth, rect.top, rect.width, rect.height);
+            this.ctx.clip();
+        }
+
         if (this.orientation !== Orientation.PORTRAIT)
             if (this.leftPage != null) this.leftPage.simpleDraw(PageOrientation.LEFT);
 
@@ -45,13 +57,7 @@ export class CanvasRender extends Render {
             this.drawInnerShadow();
         }
 
-        const rect = this.getRect();
-
-        if (this.orientation === Orientation.PORTRAIT) {
-            this.ctx.beginPath();
-            this.ctx.rect(rect.left + rect.pageWidth, rect.top, rect.width, rect.height);
-            this.ctx.clip();
-        }
+        this.ctx.restore();
     }
 
     private drawBookShadow(): void {
