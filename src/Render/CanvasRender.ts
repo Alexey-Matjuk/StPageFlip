@@ -29,6 +29,9 @@ export class CanvasRender extends Render {
     protected drawFrame(): void {
         this.clear();
 
+        this.ctx.save();
+        this.ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+
         if (this.orientation !== Orientation.PORTRAIT)
             if (this.leftPage != null) this.leftPage.simpleDraw(PageOrientation.LEFT);
 
@@ -52,6 +55,8 @@ export class CanvasRender extends Render {
             this.ctx.rect(rect.left + rect.pageWidth, rect.top, rect.width, rect.height);
             this.ctx.clip();
         }
+
+        this.ctx.restore();
     }
 
     private drawBookShadow(): void {
