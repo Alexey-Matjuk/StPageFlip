@@ -33,14 +33,6 @@ export class CanvasRender extends Render {
         this.ctx.save();
         this.ctx.scale(dpr, dpr);
 
-        const rect = this.getRect();
-
-        if (this.orientation === Orientation.PORTRAIT) {
-            this.ctx.beginPath();
-            this.ctx.rect(rect.left + rect.pageWidth, rect.top, rect.width, rect.height);
-            this.ctx.clip();
-        }
-
         if (this.orientation !== Orientation.PORTRAIT)
             if (this.leftPage != null) this.leftPage.simpleDraw(PageOrientation.LEFT);
 
